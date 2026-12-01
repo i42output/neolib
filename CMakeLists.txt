@@ -75,7 +75,8 @@ target_link_libraries(neolib PRIVATE )
 # need Boost::filesystem for boost dll API
 target_link_libraries(neolib PUBLIC Boost::chrono Boost::filesystem Boost::thread Boost::fiber Boost::locale ${LIB_ATOMIC})
 find_package(OpenSSL REQUIRED COMPONENTS SSL)
-target_link_libraries(neolib PRIVATE OpenSSL::SSL)
+# (PUBLIC: neolib's headers include <boost/asio/ssl.hpp>, which includes OpenSSL's headers)
+target_link_libraries(neolib PUBLIC OpenSSL::SSL)
 find_package(ZLIB REQUIRED)
 target_link_libraries(neolib PRIVATE ZLIB::ZLIB)
 
